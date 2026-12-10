@@ -1,37 +1,36 @@
 ---
 title: "Mobile testing"
-description: "Upload an Android or iOS build, choose an execution device, and review screen evidence."
+description: "Upload or reuse a mobile build, review scan options, and inspect any captured screens."
 ---
 
 Use Mobile app mode for native app exploration. You need an Android `.apk` or an iPhone `.ipa` prepared for testing; a store listing URL is not an app build.
 
 ## Start a mobile scan
 
-1. On the dashboard select **Mobile app**, then **Choose app file**.
-2. Upload the test build, up to 250 MB, and confirm the platform.
-3. Continue to **Device & access**.
-4. Add a test login if the app requires one.
-5. Choose an available execution option and confirm testing permission.
-6. Select **Start scan**.
-
-Within an existing project, you can reuse a previously uploaded app or upload a new build.
+1. Open **New scan** and select **Mobile app** where offered.
+2. Upload a test build for the selected platform, or select a previously uploaded app in an existing project.
+3. Choose an available device option and continue to **Review scan**.
+4. If the app requires sign-in and the review offers a saved test login, select the appropriate test account. Capture-only devices cannot use a saved login.
+5. Confirm testing permission and select **Start scan**.
 
 ## Choose where it runs
 
-Android supports a cloud emulator for iteration or a real device for validation. iOS uses a real device. A busy device can queue the scan until capacity is available.
+For Android, choose an emulator where offered. For a real device, use **Automatic** or choose a listed phone and Android version. If that phone becomes unavailable, choose again. In December 2026, we verified the installed build of our Android demo app on a real phone. The provider recorded zero taps. Interactive testing on that configuration is still on hold.
+
+For iPhone, the device service chooses the phone automatically. In our December 2026 pilot, the attempt ended before we captured the opening screen. Further pilot runs on that configuration are on hold.
 
 Mobile access and usage depend on your plan. Check the entitlement shown in the app before starting a run.
 
 ## Inspect screens and tests
 
-Open **Activity** for progress. Use **Overview** to inspect reached screens and **Tests** to review generated suites. Confirm that the app installed, opened, and reached the expected authenticated screens.
+Open **Activity** for progress. Use **Overview** to see which screens were captured and **Tests** to review any available suites.
+
+Compare the captured screens with the ones you expected, including screens behind sign-in if you selected a test login. An installation record alone does not show which screens the app reached.
 
 If upload or startup fails, check that the file is a testable build for the selected platform. Use [Mobile troubleshooting](/help-center/troubleshooting/mobile-scan).
 
 ## Test web and mobile together
 
-Choose **Both** when the same product has a website and a native app. Provide the website URL and app build, and review the option to generate a sync test.
+Where **Both** is offered, provide the website URL and app build to scan both surfaces. You can review existing sync tests and their runs in **Tests** and **Runs**.
 
-Use appropriate saved logins for each surface. Running separate web and mobile scans alone does not prove that data stays in sync; review the generated cross-platform journey and its execution evidence.
-
-For explicit participant roles and record verification, follow [Cross-role and web and mobile tests](/guides/cross-surface-testing).
+To check whether a change made on one surface appears on the other, inspect a sync test that follows the same record across both surfaces and verify its result. Separate scans alone cannot establish that the data stayed in sync. See [Cross-role and web and mobile tests](/guides/cross-surface-testing).
