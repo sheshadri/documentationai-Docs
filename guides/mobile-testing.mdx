@@ -29,6 +29,18 @@ Compare the captured screens with the ones you expected, including screens behin
 
 If upload or startup fails, check that the file is a testable build for the selected platform. Use [Mobile troubleshooting](/help-center/troubleshooting/mobile-scan).
 
+### Create drafts from a dataset
+
+In **Tests**, open **Create data variations** if it’s available on your mobile form test. Choose a dataset with enabled mobile rows. Map at least one ordinary text input or expected-text check to a dataset field. Leave other steps on **Keep saved value**. Keep credentials out of the dataset.
+
+Choose **Review rows** and check the values and draft count. For example, **Create 2 drafts** is the creation option for two reviewed rows. Before running drafts together, check that each one starts from the screen its steps expect.
+
+If the result of a creation attempt is unclear, record which rows you reviewed. Open the selected suite in **Tests** and compare the visible drafts with those rows. If any appear to be missing, reload **Tests** and confirm the suite loaded before checking again.
+
+- **All expected drafts are visible.** Use the existing drafts.
+- **The suite failed to load, or some drafts still appear to be missing.** Keep any visible drafts and pause creation, even if the list looks empty. Repeating the request could create duplicates. Tell support the approximate time of the attempt, the project and suite, and the reviewed row numbers you couldn’t confirm. Leave dataset values, credentials, preview tokens, and network captures out of your report.
+- **Support confirmed the original request finished without creating any drafts.** Reopen **Create data variations** and review the rows again before creating drafts.
+
 ## Test web and mobile together
 
 Where **Both** is offered, provide the website URL and app build to scan both surfaces. You can review existing sync tests and their runs in **Tests** and **Runs**.
